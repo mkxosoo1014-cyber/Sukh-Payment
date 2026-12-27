@@ -1,0 +1,29 @@
+// Google Apps Script (script.google.com) - Үнэгүй Serverless Proxy + Сарын 1-25 Trigger
+function doPost(e) {
+  const data = JSON.parse(e.postData.contents); // { phone, message }
+  const SMS_API_KEY = "YOUR_CALLPRO_OR_MESSAGEPRO_KEY";
+  
+  const payload = {
+    from: "NARNII_SOKH",
+    to: data.phone,
+    text: data.message
+  };
+  
+  const res = UrlFetchApp.fetch("https://api.messagepro.mn/send", {
+    method: "post",
+    contentType: "application/json",
+    headers: { "x-api-key": SMS_API_KEY },
+    payload: JSON.stringify(payload)
+  });
+  
+  return ContentService.createTextOutput(res.getContentText())
+    .setMimeType(ContentService.MimeType.JSON);
+}
+
+// Triggers цэсээр сарын 1, 10, 20, 25-нд автоматаар ажиллуулах функц
+function autoSendMonthlySms() {
+  const day = new Date().getDate();
+  if ([1, 10, 20, 25].includes(day)) {
+    // Google Sheet-ээс төлөөгүй өрхүүдийг уншиж SMS илгээх логик
+  }
+}
