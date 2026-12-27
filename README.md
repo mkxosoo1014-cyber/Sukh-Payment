@@ -1,2 +1,0 @@
-# Sukh-Payment
-төлбөр
